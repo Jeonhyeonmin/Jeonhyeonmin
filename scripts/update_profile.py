@@ -38,6 +38,24 @@ STACK = [
 ]
 
 
+# Approximate glyph widths at 14.5px semibold, so every stack pill gets
+# the same padding instead of padding that depends on the word length.
+_GLYPH = {" ": 4.0, "#": 9.0, "+": 9.0, "i": 4.0, "l": 4.0, "t": 5.0,
+          "r": 5.5, "y": 8.0, "M": 12.5, "U": 11.0, "S": 9.5, "Q": 11.0}
+
+
+def text_width(s):
+    total = 0.0
+    for ch in s:
+        if ch in _GLYPH:
+            total += _GLYPH[ch]
+        elif ch.isupper():
+            total += 10.0
+        else:
+            total += 8.2
+    return total
+
+
 def weekly_totals(token):
     if not token:
         return None
@@ -165,19 +183,24 @@ def render_svg(today, totals):
         'letter-spacing="3">STACK</text>',
     ]
 
-    # Stack pills.
+    # Stack pills: identical padding on every pill. The dot + label group
+    # is centered, so any width-estimate error is split evenly.
+    pad, dot, gap = 16, 8, 9
     x, y = 64, 218
     for name, color in STACK:
-        w = 34 + len(name) * 8.6
+        tw = text_width(name)
+        w = pad * 2 + dot + gap + tw
         if x + w > width - 56:
             x, y = 64, y + 46
+        inner_x = x + (w - (dot + gap + tw)) / 2
         parts.append(
-            f'<rect x="{x:.0f}" y="{y}" width="{w:.0f}" height="34" rx="17" '
+            f'<rect x="{x:.1f}" y="{y}" width="{w:.1f}" height="34" rx="17" '
             f'fill="#ffffff" fill-opacity="0.07" stroke="#ffffff" '
             f'stroke-opacity="0.16"/>')
-        parts.append(f'<circle cx="{x + 17:.0f}" cy="{y + 17}" r="4" fill="{color}"/>')
         parts.append(
-            f'<text x="{x + 28:.0f}" y="{y + 22}" fill="#e2e8f0" '
+            f'<circle cx="{inner_x + dot / 2:.1f}" cy="{y + 17}" r="4" fill="{color}"/>')
+        parts.append(
+            f'<text x="{inner_x + dot + gap:.1f}" y="{y + 22}" fill="#e2e8f0" '
             f'font-size="14.5" font-weight="550">{name}</text>')
         x += w + 12
 
