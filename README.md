@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  Unity와 C#으로 게임을 만듭니다. 오래 플레이어 쪽에 있었고, 지금은 만드는 쪽에 있습니다.
+  Unity와 C#, Unreal과 C++으로 게임을 만듭니다.
 </p>
 
 <p align="center">
