@@ -1,43 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="240" viewBox="0 0 900 240" font-family="monospace">
-  <rect width="900" height="240" rx="16" fill="#0d1117"/>
-  <!-- twinkling stars -->
-  <g fill="#e6edf3">
-    <circle cx="70" cy="42" r="2"><animate attributeName="opacity" values="1;.2;1" dur="2.4s" repeatCount="indefinite"/></circle>
-    <circle cx="180" cy="26" r="1.6"><animate attributeName="opacity" values=".3;1;.3" dur="3.1s" repeatCount="indefinite"/></circle>
-    <circle cx="330" cy="52" r="2"><animate attributeName="opacity" values="1;.25;1" dur="2.8s" repeatCount="indefinite"/></circle>
-    <circle cx="560" cy="30" r="1.6"><animate attributeName="opacity" values=".2;1;.2" dur="3.6s" repeatCount="indefinite"/></circle>
-    <circle cx="720" cy="48" r="2"><animate attributeName="opacity" values="1;.3;1" dur="2.2s" repeatCount="indefinite"/></circle>
-    <circle cx="830" cy="28" r="1.6"><animate attributeName="opacity" values=".3;1;.3" dur="3.3s" repeatCount="indefinite"/></circle>
-    <circle cx="640" cy="180" r="1.6"><animate attributeName="opacity" values="1;.2;1" dur="2.6s" repeatCount="indefinite"/></circle>
-    <circle cx="110" cy="190" r="1.6"><animate attributeName="opacity" values=".25;1;.25" dur="3s" repeatCount="indefinite"/></circle>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="190" viewBox="0 0 900 190" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#1f6feb"/>
+      <stop offset="0.55" stop-color="#8957e5"/>
+      <stop offset="1" stop-color="#26a641"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="190" rx="14" fill="#0d1117"/>
+  <rect x="56" y="44" width="52" height="4" rx="2" fill="url(#line)"/>
+  <text x="56" y="96" fill="#e6edf3" font-size="40" font-weight="700">Jeon Hyeonmin</text>
+  <text x="56" y="128" fill="#8b949e" font-size="17">Game Client Developer</text>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" fill="#7ee787">
+    <text x="330" y="128" opacity="0">Unity Client
+      <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.06;.28;.34;1" dur="12s" repeatCount="indefinite"/>
+    </text>
+    <text x="330" y="128" opacity="0">MMO Server in C#
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.34;.4;.61;.67;1" dur="12s" repeatCount="indefinite"/>
+    </text>
+    <text x="330" y="128" opacity="0">Player-first Design
+      <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.67;.73;.94;1" dur="12s" repeatCount="indefinite"/>
+    </text>
   </g>
-  <!-- pixel ground -->
-  <g>
-    <rect x="0" y="212" width="900" height="28" fill="#161b22"/>
-    <rect x="0" y="212" width="900" height="4" fill="#26a641"/>
-    <rect x="60" y="196" width="16" height="16" fill="#1f6feb"/>
-    <rect x="76" y="204" width="16" height="8" fill="#1f6feb"/>
-    <rect x="800" y="192" width="16" height="20" fill="#8957e5"/>
-    <rect x="784" y="204" width="16" height="8" fill="#8957e5"/>
-  </g>
-  <!-- hopping slime -->
-  <g>
-    <animateTransform attributeName="transform" type="translate" values="120 0; 700 0; 120 0" dur="18s" repeatCount="indefinite"/>
-    <g>
-      <animateTransform attributeName="transform" type="translate" values="0 0; 0 -14; 0 0" dur="0.9s" repeatCount="indefinite"/>
-      <path d="M0 212 Q0 186 20 186 Q40 186 40 212 Z" fill="#39d353"/>
-      <circle cx="14" cy="200" r="3" fill="#0d1117"/>
-      <circle cx="26" cy="200" r="3" fill="#0d1117"/>
-      <path d="M16 207 Q20 210 24 207" stroke="#0d1117" stroke-width="2" fill="none" stroke-linecap="round"/>
-    </g>
-  </g>
-  <!-- title -->
-  <text x="450" y="96" fill="#e6edf3" font-size="44" font-weight="bold" text-anchor="middle">Jeon Hyeonmin</text>
-  <text x="450" y="130" fill="#7ee787" font-size="18" text-anchor="middle">GAME CLIENT DEVELOPER · Unity / C# / C++</text>
-  <!-- XP bar -->
-  <rect x="300" y="152" width="300" height="14" rx="7" fill="#161b22" stroke="#30363d"/>
-  <rect x="302" y="154" width="0" height="10" rx="5" fill="#39d353">
-    <animate attributeName="width" values="0;210;210;0" keyTimes="0;.55;.9;1" dur="6s" repeatCount="indefinite"/>
-  </rect>
-  <text x="450" y="190" fill="#8b949e" font-size="12" text-anchor="middle">PRESS START — 아래에서 캐릭터 정보를 확인하세요</text>
+  <text x="844" y="128" fill="#7ee787" font-family="ui-monospace, Menlo, monospace" font-size="16" text-anchor="end">_</text>
+  <rect x="56" y="152" width="788" height="1" fill="#21262d"/>
+  <text x="56" y="172" fill="#6e7681" font-size="12.5">Unity · C# · C++ · Unreal Engine · Python</text>
 </svg>
