@@ -86,7 +86,7 @@ def smooth_path(points):
 
 
 def render_svg(today, totals):
-    width, height = 900, 380
+    width, height = 900, 460
     rng = random.Random(today.toordinal())
     if totals is None:
         totals = [rng.randint(0, 14) for _ in range(WEEKS)]
@@ -143,7 +143,7 @@ def render_svg(today, totals):
                      f'stroke="#ffffff" stroke-opacity="0.035"/>')
 
     # Contribution waveform along the bottom.
-    base, amp = 352, 64
+    base, amp = 428, 58
     points = []
     for i, total in enumerate(totals):
         x = 40 + i * (width - 80) / (WEEKS - 1)
@@ -162,16 +162,26 @@ def render_svg(today, totals):
         f'<animate attributeName="opacity" values="1;0.55;1" dur="2.4s" '
         f'repeatCount="indefinite"/></circle>')
 
-    # Name and role.
+    # Monogram, name, role, affiliation.
     parts += [
-        '<text x="64" y="108" fill="#f8fafc" font-size="46" font-weight="700" '
+        '<circle cx="98" cy="96" r="34" fill="#ffffff" fill-opacity="0.06" '
+        'stroke="url(#wave)" stroke-width="2"/>',
+        '<text x="98" y="106" fill="#f8fafc" font-size="24" font-weight="700" '
+        'text-anchor="middle">JH</text>',
+        '<text x="152" y="94" fill="#f8fafc" font-size="44" font-weight="700" '
         'letter-spacing="-0.5">Jeon Hyeonmin</text>',
-        '<text x="66" y="140" fill="#cbd5e1" font-size="18">'
+        '<text x="154" y="124" fill="#cbd5e1" font-size="18">'
         'Game Client Developer</text>',
+        '<text x="64" y="176" fill="#a5b4fc" font-size="15">'
+        '가천대학교 게임영상학과 25학번</text>',
+        '<line x1="64" y1="198" x2="836" y2="198" stroke="#ffffff" '
+        'stroke-opacity="0.10"/>',
+        '<text x="64" y="228" fill="#94a3b8" font-size="11.5" '
+        'letter-spacing="3">STACK</text>',
     ]
 
     # Stack pills.
-    x, y = 64, 176
+    x, y = 64, 244
     for name, color in STACK:
         w = 34 + len(name) * 8.6
         if x + w > width - 56:
@@ -187,9 +197,9 @@ def render_svg(today, totals):
         x += w + 12
 
     parts += [
-        f'<text x="{width - 64}" y="108" fill="#94a3b8" font-size="13" '
+        f'<text x="{width - 64}" y="88" fill="#94a3b8" font-size="13" '
         f'text-anchor="end">Seoul</text>',
-        f'<text x="{width - 64}" y="130" fill="#64748b" font-size="12" '
+        f'<text x="{width - 64}" y="110" fill="#64748b" font-size="12" '
         f'text-anchor="end">{today.isoformat()}</text>',
         "</g>",
         f'<rect width="{width}" height="{height}" rx="20" fill="none" '
@@ -206,6 +216,12 @@ def write_readme():
         '  <img src="./assets/profile.svg" '
         'alt="Jeon Hyeonmin — Game Client Developer" width="900"/>\n'
         '</p>\n\n'
+        '가천대학교 게임영상학과 25학번, 전현민입니다. '
+        'Unity와 C#으로 게임 클라이언트를 공부하고 있어요.\n\n'
+        '2020년부터 2023년까지 네이버에서 게임 블로그를 운영했고, '
+        '누적 방문자는 5,000만 명을 넘겼습니다. '
+        '플레이어가 어디서 재미를 느끼는지 오래 지켜본 경험을, '
+        '지금은 만드는 쪽에서 써먹어 보려고 합니다.\n\n'
         '<p align="center">\n'
         '  <a href="mailto:fudrim06@gmail.com">Email</a> ·\n'
         '  <a href="https://discord.com/users/0xhy6on">Discord</a>\n'
