@@ -26,7 +26,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Redraw the profile canvas
+      - name: Generate the whole profile
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/update_profile.py
@@ -38,6 +38,6 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/profile.svg
-          git commit -m "chore: redraw profile canvas [skip ci]"
+          git add README.md assets/profile.svg
+          git commit -m "chore: regenerate profile [skip ci]"
           git push
