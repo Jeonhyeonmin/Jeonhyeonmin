@@ -10,5 +10,5 @@
 <text x="450" y="92" fill="#8b949e" font-size="12">Public repos</text>
 <text x="661" y="72" fill="#e6edf3" font-size="26" font-weight="700">2023</text>
 <text x="661" y="92" fill="#8b949e" font-size="12">On GitHub since</text>
-<text x="28" y="118" fill="#7ee787" font-size="12.5" font-family="ui-monospace, Menlo, monospace">main languages: C# ×3  ·  Jupyter Notebook ×1  ·  JavaScript ×1</text>
+<text x="28" y="118" fill="#7ee787" font-size="12.5" font-family="ui-monospace, Menlo, monospace">main languages: C# ×3  ·  JavaScript ×1  ·  Python ×1  ·  Jupyter Notebook ×1</text>
 </svg>
